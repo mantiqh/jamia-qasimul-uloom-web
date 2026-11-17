@@ -1,26 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
+@theme {
+  --color-emerald-950: #032319;
+  --color-emerald-900: #043828;
+  --color-emerald-850: #054432;
+  --color-emerald-800: #064b35;
+  --color-emerald-700: #0a664e;
+  --color-emerald-600: #1c765b;
+
+  --color-gold-100: #faf4e6;
+  --color-gold-200: #f3e5c3;
+  --color-gold-300: #e4ca8d;
+  --color-gold-400: #d5b565;
+  --color-gold-500: #c9a34a;
+  --color-gold-600: #b08f48;
+  --color-gold-700: #8c6d2c;
+
+  --color-ivory-50: #fcfbf7;
+  --color-ivory-100: #f8f5e9;
+  --color-ivory-200: #f3eedc;
+  --color-ivory-300: #e5dec9;
+  --color-ivory-400: #d6ceb8;
+
+  --color-charcoal-900: #151e18;
+  --color-charcoal-800: #202923;
+  --color-charcoal-700: #303a33;
+  --color-charcoal-600: #404944;
+
+  --font-serif-title: 'Cormorant Garamond', Garamond, Georgia, serif;
+  --font-sans:
+    'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #ffffff;
-    --foreground: #0a0a0a;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7.25rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f8f5e9;
+  color: #202923;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 1.125rem;
+  }
+}
+
+/* Urdu / RTL Typography */
+[dir='rtl'] {
+  font-family: var(--font-urdu), 'Noto Nastaliq Urdu', serif;
+}
+
+[dir='rtl'] body {
+  font-family: var(--font-urdu), 'Noto Nastaliq Urdu', serif;
+  text-align: right;
+  line-height: 2.2;
+}
+
+[dir='rtl'] h1,
+[dir='rtl'] h2,
+[dir='rtl'] h3,
+[dir='rtl'] h4,
+[dir='rtl'] h5,
+[dir='rtl'] h6 {
+  font-family: var(--font-urdu), 'Noto Nastaliq Urdu', serif !important;
+  line-height: 1.9;
+  padding-top: 0.15em;
+  padding-bottom: 0.25em;
+}
+
+[dir='rtl'] p,
+[dir='rtl'] span,
+[dir='rtl'] a,
+[dir='rtl'] button,
+[dir='rtl'] input,
+[dir='rtl'] select,
+[dir='rtl'] textarea,
+[dir='rtl'] label,
+[dir='rtl'] legend {
+  font-family: var(--font-urdu), 'Noto Nastaliq Urdu', serif !important;
+}
+
+[dir='rtl'] p {
+  line-height: 2.3;
+}
+
+[dir='rtl'] input,
+[dir='rtl'] select,
+[dir='rtl'] textarea {
+  line-height: 2;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+[dir='rtl'] .font-serif-title {
+  font-family: var(--font-urdu), 'Noto Nastaliq Urdu', serif !important;
+}
+
+.font-urdu {
+  font-family: var(--font-urdu), 'Noto Nastaliq Urdu', serif;
+  line-height: 2.2;
+}
+
+.font-serif-title {
+  font-family: var(--font-serif-title), 'Cormorant Garamond', Garamond, Georgia, serif;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #ecc880 0%, #c9a34a 50%, #9b7728 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #dfbe6a 0%, #c9a34a 50%, #a98332 100%);
+}
+
+.emerald-gradient-bg {
+  background: linear-gradient(180deg, #064b35 0%, #032319 100%);
+}
+
+.islamic-card-shadow {
+  box-shadow:
+    0 12px 36px -8px rgba(32, 41, 35, 0.08),
+    0 4px 12px -2px rgba(32, 41, 35, 0.04);
+}
+
+.islamic-glow {
+  box-shadow: 0 0 20px rgba(201, 163, 74, 0.25);
 }
