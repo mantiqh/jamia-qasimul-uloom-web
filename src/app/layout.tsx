@@ -8,9 +8,6 @@ export const metadata: Metadata = {
   title: 'Jamia Qasimul Uloom | Islamic Education Academy Bangalore',
   description:
     'Jamia Qasimul Uloom Islamic Education Academy Bangalore. Accredited classical Dars-e-Nizami, Qur’an Tajweed, Tafseer, Hadith, Aqeedah, and Imamat Training on campus & online worldwide.',
-  icons: {
-    icon: '/images/logo.png',
-  },
 };
 
 export default function RootLayout({
