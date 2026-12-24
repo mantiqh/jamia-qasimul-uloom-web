@@ -13,7 +13,14 @@ const eslintConfig = [
   js.configs.recommended,
   eslintConfigPrettier,
   ...tseslint.configs.recommended,
-  pluginReact.configs.flat.recommended,
+  {
+    ...pluginReact.configs.flat.recommended,
+    settings: {
+      react: {
+        version: 'detect',
+      },
+    },
+  },
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
     plugins: {
@@ -31,11 +38,6 @@ const eslintConfig = [
         ecmaFeatures: {
           jsx: true,
         },
-      },
-    },
-    settings: {
-      react: {
-        version: 'detect',
       },
     },
     rules: {

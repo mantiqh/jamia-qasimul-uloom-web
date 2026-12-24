@@ -27,7 +27,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className })
         type="button"
         onClick={() => setLanguage('en')}
         className={cn(
-          'relative z-10 flex h-full cursor-pointer items-center justify-center gap-1.5 px-3 text-xs font-bold tracking-wide transition-all duration-300 sm:px-3.5 sm:text-sm xl:px-4',
+          'relative z-10 flex h-full cursor-pointer items-center justify-center gap-1 px-2.5 text-xs font-bold tracking-wide transition-all duration-300 sm:gap-1.5 sm:px-3.5 sm:text-sm xl:px-4',
           language === 'en'
             ? 'rounded-full bg-gradient-to-b from-[#f0d48b] via-[#c9a34a] to-[#a37e28] font-bold text-emerald-950 shadow-md'
             : 'text-ivory-200 hover:text-gold-300 font-semibold',
@@ -43,7 +43,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className })
         type="button"
         onClick={() => setLanguage('ur')}
         className={cn(
-          'relative z-10 flex h-full cursor-pointer items-center justify-center px-3 text-xs font-bold transition-all duration-300 sm:px-3.5 sm:text-sm xl:px-4',
+          'relative z-10 flex h-full cursor-pointer items-center justify-center px-2.5 text-xs font-bold transition-all duration-300 sm:px-3.5 sm:text-sm xl:px-4',
           language === 'ur'
             ? 'rounded-full bg-gradient-to-b from-[#f0d48b] via-[#c9a34a] to-[#a37e28] font-bold text-emerald-950 shadow-md'
             : 'text-ivory-200 hover:text-gold-300 font-semibold',

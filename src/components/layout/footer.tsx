@@ -114,10 +114,10 @@ export const Footer: React.FC = () => {
               <div className="flex items-start gap-2.5">
                 <Mail className="text-gold-400 mt-1 h-4 w-4 shrink-0" />
                 <a
-                  href="mailto:jamiyaqasimuloom01@gmail.com"
+                  href="mailto:jamiyaqasimululoom01@gmail.com"
                   className="hover:text-gold-300 break-all transition-colors"
                 >
-                  jamiyaqasimuloom01@gmail.com
+                  jamiyaqasimululoom01@gmail.com
                 </a>
               </div>
 

@@ -4,6 +4,9 @@ export type PreferredBatch = 'morning' | 'evening' | 'weekend';
 export type QuranProficiency = 'nazira' | 'tajweed' | 'hifz' | 'none';
 export type ArabicProficiency = 'beginner' | 'intermediate' | 'advanced';
 
+export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+export const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
 export interface AdmissionFormData {
   // Student Personal Details
   fullNameEn: string;
@@ -41,7 +44,7 @@ export interface AdmissionFormData {
 
   // Declaration
   applicantDeclaration: boolean;
-  guardianDeclaration: boolean;
+  guardianDeclaration?: boolean;
   signatureName: string;
   applicationDate: string;
 }

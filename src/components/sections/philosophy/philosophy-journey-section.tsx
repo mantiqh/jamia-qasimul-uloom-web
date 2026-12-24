@@ -17,7 +17,7 @@ import { useTranslation } from '@/i18n/use-translation';
 import { cn } from '@/lib/utils';
 
 export const PhilosophyJourneySection: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
 
   const stages = [
     {
@@ -120,7 +120,7 @@ export const PhilosophyJourneySection: React.FC = () => {
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="font-serif-title bg-gold-500/15 text-gold-700 rounded px-3 py-0.5 text-xs font-bold sm:text-sm">
-                    Stage {idx + 1}
+                    {t('journey.stage')} {language === 'ur' ? stage.num : idx + 1}
                   </span>
                 </div>
 
@@ -146,7 +146,7 @@ export const PhilosophyJourneySection: React.FC = () => {
         <div className="border-ivory-300/80 mt-8 border-t pt-12">
           <div className="mx-auto mb-10 max-w-2xl text-center">
             <h3 className="font-serif-title text-2xl font-bold text-emerald-950 sm:text-3xl lg:text-4xl">
-              Why Families & Students Trust Jamia Qasimul Uloom
+              {t('journey.trust')}
             </h3>
           </div>
 
@@ -162,13 +162,15 @@ export const PhilosophyJourneySection: React.FC = () => {
                     <Icon className="h-6 w-6" />
                   </div>
                   <h4 className="mb-2 text-base font-bold text-emerald-950 sm:text-lg">
-                    {adv.titleEn}
+                    {language === 'ur' ? adv.titleUr : adv.titleEn}
                   </h4>
-                  <p className="font-urdu mb-2 text-sm font-medium text-emerald-900/80 sm:text-base">
-                    {adv.titleUr}
-                  </p>
+                  {language === 'en' && (
+                    <p className="font-urdu mb-2 text-sm font-medium text-emerald-900/80 sm:text-base">
+                      {adv.titleUr}
+                    </p>
+                  )}
                   <p className="text-charcoal-600 mt-auto text-sm leading-relaxed sm:text-base">
-                    {adv.descEn}
+                    {language === 'ur' ? adv.descUr : adv.descEn}
                   </p>
                 </div>
               );

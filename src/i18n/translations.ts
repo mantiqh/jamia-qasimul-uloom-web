@@ -1,8 +1,8 @@
 export const translations: Record<string, { en: string; ur: string }> = {
   // Top Header & Contact
   'top.email': {
-    en: 'jamiyaqasimuloom01@gmail.com',
-    ur: 'jamiyaqasimuloom01@gmail.com',
+    en: 'jamiyaqasimululoom01@gmail.com',
+    ur: 'jamiyaqasimululoom01@gmail.com',
   },
   'top.phone1': {
     en: 'Dr. Sayed: +91 8495914414',
@@ -146,6 +146,11 @@ export const translations: Record<string, { en: string; ur: string }> = {
   'journey.subtitle': {
     en: 'A structured scholarly path transforming sincere seekers into grounded scholars and community leaders.',
     ur: 'ایک منظم علمی سفر جو ہر سچے طالب علم کو باوقار عالم اور رہنما بناتا ہے۔',
+  },
+  'journey.stage': { en: 'Stage', ur: 'مرحلہ' },
+  'journey.trust': {
+    en: 'Why Families & Students Trust Jamia Qasimul Uloom',
+    ur: 'والدین اور طلبہ جامعہ قاسم العلوم پر کیوں اعتماد کرتے ہیں؟',
   },
   'journey.s1.title': { en: 'تعلّم (Acquire)', ur: 'تعلّم (حصولِ علم)' },
   'journey.s1.desc': {
@@ -441,6 +446,32 @@ export const translations: Record<string, { en: string; ur: string }> = {
     ur: 'الحمد للہ! آپ کی داخلہ درخواست کامیابی سے موصول ہو گئی ہے۔ جامعہ کی انتظامیہ جلد آپ سے رابطہ کرے گی۔',
   },
 
+  // Form submission errors
+  'submission.email': {
+    en: 'Please enter a valid email address.',
+    ur: 'براہِ کرم درست ای میل ایڈریس درج کریں۔',
+  },
+  'submission.phone': {
+    en: 'Please check the phone or WhatsApp number and try again.',
+    ur: 'براہِ کرم فون یا واٹس ایپ نمبر چیک کر کے دوبارہ کوشش کریں۔',
+  },
+  'submission.dob': {
+    en: 'Please select a valid date of birth.',
+    ur: 'براہِ کرم درست تاریخِ پیدائش منتخب کریں۔',
+  },
+  'submission.photo': {
+    en: 'Please choose a JPEG, PNG, or WebP photo of 5 MB or less.',
+    ur: 'براہِ کرم جے پیگ، پی این جی یا ویب پی فارمیٹ میں ۵ ایم بی تک کی تصویر منتخب کریں۔',
+  },
+  'submission.invalid': {
+    en: 'Please check that all required fields are complete and the details are correct.',
+    ur: 'براہِ کرم تمام ضروری خانے پُر کریں اور درج کی گئی معلومات کی درستگی جانچ لیں۔',
+  },
+  'submission.failed': {
+    en: 'We couldn’t send your information. Please try again in a few moments.',
+    ur: 'آپ کی معلومات بھیجی نہیں جا سکیں۔ براہِ کرم تھوڑی دیر بعد دوبارہ کوشش کریں۔',
+  },
+
   // FAQs
   'faqs.badge': { en: 'Clarity & Guidance', ur: 'رہنمائی' },
   'faqs.title': { en: 'Frequently Asked Questions', ur: 'عمومی سوالات و جوابات' },
@@ -464,19 +495,45 @@ export const translations: Record<string, { en: string; ur: string }> = {
     en: 'Dean of Academic Affairs',
     ur: 'ناظمِ تعلیمات و مفتی',
   },
+  'contact.campus': { en: 'Jamia Qasimul Uloom Campus', ur: 'جامعہ قاسم العلوم کا کیمپس' },
+  'contact.visits': {
+    en: 'Visitors and prospective parents are welcome by prior appointment.',
+    ur: 'ملاقاتی اور داخلے کے خواہش مند طلبہ کے والدین پیشگی وقت لے کر تشریف لا سکتے ہیں۔',
+  },
   'contact.messageTitle': {
     en: 'Send an Official Message',
     ur: 'پیغام روانہ فرمائیں',
+  },
+  'contact.formSubtitle': {
+    en: 'Have specific queries about syllabi, fees, or boarding? Write to us directly.',
+    ur: 'نصاب، فیس یا رہائش کے بارے میں کوئی سوال ہو تو براہِ راست ہمیں لکھیں۔',
   },
   'contact.name': { en: 'Your Name *', ur: 'آپ کا نام *' },
   'contact.phone': { en: 'Phone / WhatsApp *', ur: 'فون یا واٹس ایپ نمبر *' },
   'contact.subject': { en: 'Subject *', ur: 'مضمون *' },
   'contact.message': { en: 'Message Details *', ur: 'تفصیلات *' },
+  'contact.namePlaceholder': { en: 'Your Full Name', ur: 'اپنا پورا نام لکھیں' },
+  'contact.emailPlaceholder': { en: 'email@example.com', ur: 'اپنا ای میل ایڈریس لکھیں' },
+  'contact.phonePlaceholder': { en: '+91...', ur: 'ملکی کوڈ کے ساتھ فون نمبر لکھیں' },
+  'contact.subjectPlaceholder': {
+    en: 'e.g. Admission Inquiry for Alimiyat',
+    ur: 'مثلاً عالمیت میں داخلے کے بارے میں معلومات',
+  },
+  'contact.messagePlaceholder': {
+    en: 'Please write your inquiry in detail...',
+    ur: 'براہِ کرم اپنا سوال تفصیل سے لکھیں۔۔۔',
+  },
   'contact.send': { en: 'Send Inquiry Message', ur: 'پیغام بھیجیں' },
+  'contact.sending': { en: 'Sending message...', ur: 'پیغام بھیجا جا رہا ہے۔۔۔' },
   'contact.sent': {
     en: 'Thank you! Your message has been sent successfully.',
     ur: 'شکریہ! آپ کا پیغام کامیابی سے موصول ہو گیا ہے۔',
   },
+  'contact.response': {
+    en: 'Our administrative team will respond to your inquiry via phone or email shortly.',
+    ur: 'جامعہ کی انتظامیہ جلد ہی فون یا ای میل کے ذریعے آپ کے سوال کا جواب دے گی۔',
+  },
+  'contact.sendAnother': { en: 'Send Another Message', ur: 'ایک اور پیغام بھیجیں' },
 
   // Footer
   'footer.desc': {
