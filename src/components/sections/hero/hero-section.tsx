@@ -25,16 +25,25 @@ export const HeroSection: React.FC = () => {
       {/* 1. Full Background Mosque Photograph - Crystal Clear View */}
       <div className="absolute inset-0 z-0">
         <Image
+          src="/images/hero-section-mobile.png"
+          alt="Jamia Qasimul Uloom Grand Mosque Architecture"
+          fill
+          sizes="100vw"
+          className="object-cover object-center md:hidden"
+          priority
+          quality={90}
+        />
+        <Image
           src="/images/hero-section-img.png"
           alt="Jamia Qasimul Uloom Grand Mosque Architecture"
           fill
           sizes="100vw"
-          className="object-cover object-center"
+          className="hidden object-cover object-center md:block"
           priority
           quality={90}
         />
 
-        {/* Soft edge gradient to ensure clean transition with navbar and footer, keeping the middle 100% clear */}
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/30 via-black/50 to-black/30 md:hidden" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/60" />
       </div>
 

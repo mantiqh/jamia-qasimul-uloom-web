@@ -7,7 +7,8 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { coursesData } from '@/data/courses.data';
 import { useTranslation } from '@/i18n/use-translation';
-import { AdmissionFormData } from '@/types/admission.types';
+import { submitForm } from '@/lib/submit-form';
+import { type AdmissionFormData, MAX_PHOTO_BYTES, PHOTO_TYPES } from '@/types/admission.types';
 
 const getTodayDDMMYYYY = (): string => {
   const today = new Date();
@@ -49,7 +50,6 @@ const initialFormData: AdmissionFormData = {
   preferredBatch: 'morning',
 
   applicantDeclaration: false,
-  guardianDeclaration: false,
   signatureName: '',
   applicationDate: getTodayDDMMYYYY(),
 };
@@ -94,56 +94,31 @@ export const AdmissionFormSection: React.FC = () => {
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setFormData((prev) => ({ ...prev, photoFile: e.target.files![0] }));
-    }
+    const photoFile = e.target.files?.[0] ?? null;
+    setFormData((prev) => ({ ...prev, photoFile }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    const photo = formData.photoFile;
+    if (photo?.size && (photo.size > MAX_PHOTO_BYTES || !PHOTO_TYPES.includes(photo.type))) {
+      setErrorMessage('submission.photo');
+      return;
+    }
+
+    const body = new FormData();
+    for (const [key, value] of Object.entries(formData)) {
+      if (value != null) body.append(key, value instanceof File ? value : String(value));
+    }
+
     setErrorMessage(null);
-
-    // Basic Validation
-    if (!formData.fullNameEn.trim()) {
-      setErrorMessage(
-        language === 'ur'
-          ? 'براہِ کرم انگریزی میں مکمل نام درج کریں۔'
-          : 'Please enter the student’s full name in English.',
-      );
-      return;
-    }
-    if (!formData.dateOfBirth) {
-      setErrorMessage(
-        language === 'ur'
-          ? 'براہِ کرم تاریخِ پیدائش (دن، مہینہ، سال) منتخب فرمائیں۔'
-          : 'Please select student’s date of birth (Day, Month, Year).',
-      );
-      return;
-    }
-    if (!formData.contactNumber.trim() || !formData.whatsappNumber.trim()) {
-      setErrorMessage(
-        language === 'ur'
-          ? 'براہِ کرم رابطہ اور واٹس ایپ نمبر درج کریں۔'
-          : 'Please provide active calling and WhatsApp numbers.',
-      );
-      return;
-    }
-    if (!formData.applicantDeclaration) {
-      setErrorMessage(
-        language === 'ur'
-          ? 'براہِ کرم اقرار نامے کو قبول فرمائیں۔'
-          : 'Please accept the applicant declaration.',
-      );
-      return;
-    }
-
     setIsSubmitting(true);
-
-    // Simulate reliable submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 1200);
+    const error = await submitForm('/api/admission', body);
+    setIsSubmitting(false);
+    setErrorMessage(error);
+    if (!error) setIsSubmitted(true);
   };
 
   return (
@@ -197,7 +172,10 @@ export const AdmissionFormSection: React.FC = () => {
                   variant="primary"
                   onClick={() => {
                     setIsSubmitted(false);
-                    setFormData(initialFormData);
+                    setFormData({ ...initialFormData, applicationDate: getTodayDDMMYYYY() });
+                    setDobDay('');
+                    setDobMonth('');
+                    setDobYear('');
                   }}
                 >
                   {language === 'ur' ? 'دوسرا فارم جمع کروائیں' : 'Submit Another Application'}
@@ -206,14 +184,6 @@ export const AdmissionFormSection: React.FC = () => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-12 p-6 sm:p-10 lg:p-12">
-              {/* Error Notice if any */}
-              {errorMessage && (
-                <div className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-                  <AlertCircle className="h-5 w-5 shrink-0 text-red-600" />
-                  <span>{errorMessage}</span>
-                </div>
-              )}
-
               {/* Part 1: Student Information */}
               <fieldset className="space-y-6">
                 <legend className="font-serif-title border-gold-500/30 w-full border-b pb-2 text-xl font-bold text-emerald-950 sm:text-2xl">
@@ -398,7 +368,8 @@ export const AdmissionFormSection: React.FC = () => {
                     <div className="relative">
                       <input
                         type="file"
-                        accept="image/*"
+                        name="photoFile"
+                        accept={PHOTO_TYPES.join(',')}
                         onChange={handleFileChange}
                         className="text-charcoal-600 w-full cursor-pointer text-xs file:mr-4 file:rounded-lg file:border-0 file:bg-emerald-900/10 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-emerald-900 hover:file:bg-emerald-900/20"
                       />
@@ -764,6 +735,17 @@ export const AdmissionFormSection: React.FC = () => {
                 </div>
               </fieldset>
 
+              {/* Error Notice if any */}
+              {errorMessage && (
+                <div
+                  role="alert"
+                  className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+                >
+                  <AlertCircle className="h-5 w-5 shrink-0 text-red-600" />
+                  <span>{t(errorMessage)}</span>
+                </div>
+              )}
+
               {/* Submit Button */}
               <div className="border-ivory-300 flex justify-center border-t pt-8">
                 <Button
@@ -771,7 +753,7 @@ export const AdmissionFormSection: React.FC = () => {
                   variant="gold"
                   size="lg"
                   disabled={isSubmitting}
-                  className="shadow-gold-500/20 w-full min-w-[320px] py-4 text-base font-bold shadow-xl sm:w-auto sm:text-lg"
+                  className="shadow-gold-500/20 w-full py-4 text-base font-bold shadow-xl sm:w-auto sm:min-w-[320px] sm:text-lg"
                 >
                   <Send className="h-5 w-5 text-emerald-950" />
                   <span>{isSubmitting ? t('form.submitting') : t('form.submit')}</span>

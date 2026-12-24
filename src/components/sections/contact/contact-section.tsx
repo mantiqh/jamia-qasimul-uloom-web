@@ -1,16 +1,19 @@
 'use client';
 
-import { CheckCircle2, Mail, MapPin, Phone, Send, UserCheck } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Mail, MapPin, Phone, Send, UserCheck } from 'lucide-react';
 import React, { useState } from 'react';
 
 import { SectionHeader } from '@/components/shared/section-header';
 import { Button } from '@/components/ui/button';
 import { leadershipData } from '@/data/leadership.data';
 import { useTranslation } from '@/i18n/use-translation';
+import { submitForm } from '@/lib/submit-form';
 
 export const ContactSection: React.FC = () => {
   const { t, language } = useTranslation();
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -23,9 +26,16 @@ export const ContactSection: React.FC = () => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (isSubmitting) return;
+
+    setErrorMessage(null);
+    setIsSubmitting(true);
+    const error = await submitForm('/api/contact', formData);
+    setIsSubmitting(false);
+    setErrorMessage(error);
+    if (!error) setSubmitted(true);
   };
 
   return (
@@ -89,14 +99,14 @@ export const ContactSection: React.FC = () => {
                       className="hover:text-gold-600 inline-flex items-center gap-2 transition-colors"
                     >
                       <Phone className="text-gold-500 h-4 w-4" />
-                      <span>{leader.phone}</span>
+                      <span dir="ltr">{leader.phone}</span>
                     </a>
                     <a
                       href={`mailto:${leader.email}`}
                       className="hover:text-gold-600 inline-flex items-center gap-2 transition-colors"
                     >
                       <Mail className="text-gold-500 h-4 w-4" />
-                      <span>{leader.email}</span>
+                      <span dir="ltr">{leader.email}</span>
                     </a>
                   </div>
                 </div>
@@ -109,12 +119,10 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <div className="space-y-1 text-sm sm:text-base">
                   <h4 className="text-ivory-100 font-serif-title text-base font-bold sm:text-lg">
-                    Jamia Qasimul Uloom Campus
+                    {t('contact.campus')}
                   </h4>
-                  <p className="text-ivory-300">Bangalore, Karnataka, India</p>
-                  <p className="text-gold-300 text-xs sm:text-sm">
-                    Visitors and prospective parents are welcome by prior appointment.
-                  </p>
+                  <p className="text-ivory-300">{t('top.location')}</p>
+                  <p className="text-gold-300 text-xs sm:text-sm">{t('contact.visits')}</p>
                 </div>
               </div>
             </div>
@@ -133,7 +141,7 @@ export const ContactSection: React.FC = () => {
             <div className="border-ivory-300 flex flex-1 flex-col justify-between rounded-2xl border bg-white p-6 shadow-md sm:p-8">
               <div>
                 <p className="text-charcoal-600 mb-6 text-sm sm:text-base">
-                  Have specific queries about syllabi, fees, or boarding? Write to us directly.
+                  {t('contact.formSubtitle')}
                 </p>
 
                 {submitted ? (
@@ -143,8 +151,7 @@ export const ContactSection: React.FC = () => {
                     </div>
                     <h4 className="text-xl font-bold text-emerald-950">{t('contact.sent')}</h4>
                     <p className="text-charcoal-600 text-sm sm:text-base">
-                      Our administrative team will respond to your inquiry via phone or email
-                      shortly.
+                      {t('contact.response')}
                     </p>
                     <Button
                       variant="outline"
@@ -154,7 +161,7 @@ export const ContactSection: React.FC = () => {
                         setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
                       }}
                     >
-                      Send Another Message
+                      {t('contact.sendAnother')}
                     </Button>
                   </div>
                 ) : (
@@ -172,7 +179,8 @@ export const ContactSection: React.FC = () => {
                         required
                         value={formData.name}
                         onChange={handleChange}
-                        placeholder="Your Full Name"
+                        placeholder={t('contact.namePlaceholder')}
+                        maxLength={150}
                         className="border-ivory-300 w-full rounded-lg border bg-[#FDFCFA] px-4 py-3 text-sm transition-all focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800 focus:outline-none sm:text-base"
                       />
                     </div>
@@ -180,7 +188,7 @@ export const ContactSection: React.FC = () => {
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
                         <label className="text-charcoal-800 mb-2 block text-sm font-semibold sm:text-base">
-                          Email Address *
+                          {t('form.email')}
                         </label>
                         <input
                           type="email"
@@ -188,7 +196,8 @@ export const ContactSection: React.FC = () => {
                           required
                           value={formData.email}
                           onChange={handleChange}
-                          placeholder="email@example.com"
+                          placeholder={t('contact.emailPlaceholder')}
+                          maxLength={254}
                           className="border-ivory-300 w-full rounded-lg border bg-[#FDFCFA] px-4 py-3 text-sm transition-all focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800 focus:outline-none sm:text-base"
                         />
                       </div>
@@ -202,7 +211,8 @@ export const ContactSection: React.FC = () => {
                           required
                           value={formData.phone}
                           onChange={handleChange}
-                          placeholder="+91..."
+                          placeholder={t('contact.phonePlaceholder')}
+                          maxLength={32}
                           className="border-ivory-300 w-full rounded-lg border bg-[#FDFCFA] px-4 py-3 text-sm transition-all focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800 focus:outline-none sm:text-base"
                         />
                       </div>
@@ -218,7 +228,8 @@ export const ContactSection: React.FC = () => {
                         required
                         value={formData.subject}
                         onChange={handleChange}
-                        placeholder="e.g. Admission Inquiry for Alimiyat"
+                        placeholder={t('contact.subjectPlaceholder')}
+                        maxLength={200}
                         className="border-ivory-300 w-full rounded-lg border bg-[#FDFCFA] px-4 py-3 text-sm transition-all focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800 focus:outline-none sm:text-base"
                       />
                     </div>
@@ -233,20 +244,32 @@ export const ContactSection: React.FC = () => {
                         required
                         value={formData.message}
                         onChange={handleChange}
-                        placeholder="Please write your inquiry in detail..."
+                        placeholder={t('contact.messagePlaceholder')}
+                        maxLength={5000}
                         className="border-ivory-300 min-h-[120px] w-full flex-1 rounded-lg border bg-[#FDFCFA] px-4 py-3 text-sm transition-all focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800 focus:outline-none sm:text-base"
                       />
                     </div>
 
+                    {errorMessage && (
+                      <div
+                        role="alert"
+                        className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+                      >
+                        <AlertCircle className="h-5 w-5 shrink-0 text-red-600" />
+                        <span>{t(errorMessage)}</span>
+                      </div>
+                    )}
+
                     <div className="pt-2">
                       <Button
                         type="submit"
+                        disabled={isSubmitting}
                         variant="primary"
                         size="lg"
                         className="w-full text-base font-bold sm:text-lg"
                       >
                         <Send className="text-gold-400 h-5 w-5" />
-                        <span>{t('contact.send')}</span>
+                        <span>{isSubmitting ? t('contact.sending') : t('contact.send')}</span>
                       </Button>
                     </div>
                   </form>

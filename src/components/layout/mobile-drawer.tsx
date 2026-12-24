@@ -127,11 +127,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) =
               <span>{t('top.phone1')}</span>
             </a>
             <a
-              href="mailto:jamiyaqasimuloom01@gmail.com"
+              href="mailto:jamiyaqasimululoom01@gmail.com"
               className="hover:text-gold-300 flex items-center gap-2 break-all transition-colors"
             >
               <Mail className="text-gold-400 h-4 w-4 shrink-0" />
-              <span>jamiyaqasimuloom01@gmail.com</span>
+              <span>jamiyaqasimululoom01@gmail.com</span>
             </a>
           </div>
         </div>
